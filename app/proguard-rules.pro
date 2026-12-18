@@ -5,14 +5,6 @@
 # Keep Room entities
 -keep class com.safety.rakshak.data.** { *; }
 
-# Keep Retrofit and Gson
--keepattributes Signature
--keepattributes *Annotation*
--keep class com.google.gson.** { *; }
-
-# Keep Compose
--keep class androidx.compose.** { *; }
-
 # Remove verbose/debug/info logging from release builds. Takes effect once R8 is
 # enabled (Phase 5). Warnings and errors are kept; they only carry exception types.
 -assumenosideeffects class android.util.Log {

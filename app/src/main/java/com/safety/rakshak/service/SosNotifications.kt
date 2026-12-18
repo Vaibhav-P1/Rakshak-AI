@@ -11,6 +11,7 @@ import android.util.Log
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
+import androidx.core.net.toUri
 import com.safety.rakshak.MainActivity
 import com.safety.rakshak.R
 import com.safety.rakshak.sos.LocationReport
@@ -229,19 +230,19 @@ class SosNotifications(private val context: Context) {
 
     private fun dialEmergencyAction(): PendingIntent = PendingIntent.getActivity(
         context, REQUEST_DIAL,
-        Intent(Intent.ACTION_DIAL, Uri.parse("tel:112")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        Intent(Intent.ACTION_DIAL, "tel:112".toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
     )
 
     private fun dialAction(number: String): PendingIntent = PendingIntent.getActivity(
         context, REQUEST_CALL_PRIMARY,
-        Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(number))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        Intent(Intent.ACTION_DIAL, ("tel:" + Uri.encode(number)).toUri()).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
     )
 
     private fun smsAppAction(numbers: List<String>): PendingIntent = PendingIntent.getActivity(
         context, REQUEST_SMS_APP,
-        Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + numbers.joinToString(";")))
+        Intent(Intent.ACTION_SENDTO, ("smsto:" + numbers.joinToString(";")).toUri())
             .putExtra("sms_body", str(R.string.sos_sms_fallback_body))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT

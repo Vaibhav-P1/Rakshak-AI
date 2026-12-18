@@ -112,6 +112,12 @@ class SosDeviceTest {
     @Test
     fun withoutSmsPermission_userIsToldSosWasNotSent() {
         assumeFalse("Run with SEND_SMS revoked", hasSmsPermission())
+        // The check reads the result notification, so it needs notifications allowed
+        // (POST_NOTIFICATIONS is not granted on a fresh Android 13+ install).
+        assumeTrue(
+            "Run with notifications allowed",
+            context.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
+        )
         runBlocking { dao.insertContact(EmergencyContact(name = "Device Test", phoneNumber = testNumber)) }
         assertTrue(SOSService.trigger(context, SosSource.APP_BUTTON))
         assertEquals("SOS NOT SENT", awaitResultNotificationTitle("SOS NOT SENT"))

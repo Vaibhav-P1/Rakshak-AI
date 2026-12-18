@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace = "com.safety.rakshak"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.safety.rakshak"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -48,6 +48,10 @@ android {
         // CI fails on any new lint error. Shrink the baseline as issues are fixed.
         baseline = file("lint-baseline.xml")
         abortOnError = true
+        // "A newer version is available" is not a defect: versions change only for a recorded
+        // reason (Phase 5 rule), and the result depends on the day lint runs, which would
+        // make CI non-reproducible.
+        disable += "GradleDependency"
     }
     packaging {
         resources {
@@ -85,8 +89,6 @@ dependencies {
     // Location Services
     implementation("com.google.android.gms:play-services-location:21.1.0")
     
-    // Permissions
-    implementation("com.google.accompanist:accompanist-permissions:0.34.0")
 
     // Testing
     testImplementation("junit:junit:4.13.2")

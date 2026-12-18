@@ -85,6 +85,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.edit
+import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import com.safety.rakshak.R
@@ -347,7 +348,7 @@ fun HomeScreen(
 
             // Always-available way to reach emergency services (opens the dialer; no permission needed)
             OutlinedButton(
-                onClick = { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:112"))) },
+                onClick = { context.startActivity(Intent(Intent.ACTION_DIAL, "tel:112".toUri())) },
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.heightIn(min = 48.dp),
                 contentPadding = PaddingValues(horizontal = 18.dp, vertical = 6.dp),
@@ -359,7 +360,7 @@ fun HomeScreen(
             // The primary contact is one tap away from the dialer (no CALL_PHONE permission: ACTION_DIAL).
             contacts.firstOrNull { it.isPrimary }?.let { primary ->
                 OutlinedButton(
-                    onClick = { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(primary.phoneNumber)))) },
+                    onClick = { context.startActivity(Intent(Intent.ACTION_DIAL, ("tel:" + Uri.encode(primary.phoneNumber)).toUri())) },
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.padding(top = 8.dp).heightIn(min = 48.dp),
                     contentPadding = PaddingValues(horizontal = 18.dp, vertical = 6.dp),

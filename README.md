@@ -214,7 +214,7 @@ These are documented in detail in [`RAKSHAK_PRODUCTION_AUDIT.md`](RAKSHAK_PRODUC
 - The countdown is cancelled from the notification or the dialog. On the lock screen, Android may require unlocking before it runs a Quick Settings tile
 - Dual-SIM: SMS uses the system's default SMS SIM
 - The emergency number in messages and the **Call 112** action is fixed to 112 (India)
-- Volume Guard may not work on the lock screen on some OEM builds (e.g. OxygenOS). The accessibility config was trimmed to key events only in Phase 3; verify on the target phones (see `docs/PHASE3_DEVICE_TEST.md`)
+- Volume Guard may not work on the lock screen on some OEM builds (e.g. OxygenOS). The accessibility config was trimmed to key events only in Phase 3; verify on the target phones
 - Not yet compliant with current Google Play target-SDK requirements (Phase 5)
 - Automated tests cover the SOS pipeline, countdown, volume-key logic, contact rules, test alert, history, colour contrast, strings parity and branding guards (JVM), plus Room transactions and the SMS gateway on a device. Compose UI, the service and the tile have no automated UI tests yet
 
@@ -264,8 +264,8 @@ See section **S. Recommended Development Roadmap** in [`RAKSHAK_PRODUCTION_AUDIT
 - **Phase 0** — Repo hygiene & CI ✅
 - **Phase 1** — SOS reliability core ✅
 - **Phase 2** — Permissions, security, Play policy ✅
-- **Phase 3** — Trigger hardening: one countdown for every trigger, trimmed Volume Guard, Quick Settings tile, Voice Guard removed ✅ (physical-device check pending)
-- **Phase 4** — UI/UX polish: Shield-R brand, light/dark, edge-to-edge, Hindi, contacts (edit, primary, validation, cap), test alert, SOS history ✅ (physical-device check pending, see `docs/PHASE4_DEVICE_TEST.md`)
+- **Phase 3** — Trigger hardening: one countdown for every trigger, trimmed Volume Guard, Quick Settings tile, Voice Guard removed ✅
+- **Phase 4** — UI/UX polish: Shield-R brand, light/dark, edge-to-edge, Hindi, contacts (edit, primary, validation, cap), test alert, SOS history ✅
 - **Phase 5** — Platform upgrades & release engineering
 - **Phase 6–7** — Closed testing → Play Store production
 

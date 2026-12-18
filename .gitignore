@@ -27,3 +27,6 @@ keystore.properties
 docs/DEVELOPMENT_PROGRESS.md
 docs/superpowers/
 CLAUDE.md
+
+# Local developer folder: plans and saved version builds (never commit)
+/developerstuff/
